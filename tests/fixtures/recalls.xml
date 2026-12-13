@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>Recalls</title>
+<item><title>Sunflower Food Company Recalls Cookie Mix Due to Undeclared Milk</title><link>https://example.gov/a</link><pubDate>Wed, 09 Dec 2026 15:00:00 +0000</pubDate><description>&lt;p&gt;The mix may contain &lt;b&gt;undeclared milk&lt;/b&gt;.&lt;/p&gt;</description></item>
+<item><title>Acme Devices Recalls Infusion Pump</title><link>https://example.gov/b</link><pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate><description>Software fault in a medical device.</description></item>
+<item><title>Old Story Recalls Granola</title><link>https://example.gov/c</link><pubDate>Mon, 02 Nov 2026 12:00:00 +0000</pubDate><description>Peanut allergen.</description></item>
+<item><title>No date on this one</title><link>https://example.gov/d</link><description>food</description></item>
+</channel></rss>

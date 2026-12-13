@@ -1,0 +1,21 @@
+{
+  "seller": "a food safety and regulatory compliance software company",
+  "offer": [
+    "supplier and ingredient risk monitoring",
+    "regulatory change tracking across markets",
+    "label, allergen and formulation compliance checks",
+    "audit readiness for GFSI schemes and FSMA"
+  ],
+  "target": "mid-market food and beverage manufacturers, ingredient suppliers and co-packers in the US and Canada",
+  "exclude": [
+    "restaurants, caterers and retail-only businesses",
+    "farms and single-location local producers",
+    "regulators and government agencies",
+    "the largest multinationals, which already run enterprise tooling for this"
+  ],
+  "personas": {
+    "champion": ["food safety", "quality", "fsqa", "regulatory"],
+    "buyer": ["vp operations", "vp of operations", "vp quality", "chief operating", "coo", "supply chain"]
+  },
+  "draft_limit": 5
+}
