@@ -1,0 +1,9 @@
+[Unit]
+Description=Check at noon that this morning's radar run happened
+
+[Timer]
+OnCalendar=*-*-* 12:00:00 America/Toronto
+Unit=food-radar-alert.service
+
+[Install]
+WantedBy=timers.target

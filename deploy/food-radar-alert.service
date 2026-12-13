@@ -1,0 +1,9 @@
+[Unit]
+Description=Alert when the food signal radar fails
+
+[Service]
+Type=oneshot
+User=radar
+WorkingDirectory=/opt/food-signal-radar
+EnvironmentFile=/opt/food-signal-radar/.env
+ExecStart=/opt/food-signal-radar/.venv/bin/python -m radar.health --max-age-hours 26

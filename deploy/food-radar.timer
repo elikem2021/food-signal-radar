@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the food signal radar every morning
+
+[Timer]
+OnCalendar=*-*-* 07:30:00 America/Toronto
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
