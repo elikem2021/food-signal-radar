@@ -1,9 +1,6 @@
-"""Write first-touch emails for the best leads into a file for a person to review.
+"""First-touch drafts, written to a file for a person to review.
 
-Nothing here sends email. The original version saved drafts straight into a
-mailbox, and when that API started returning empty responses the pipeline
-logged it and carried on, so for two months the drafts quietly stopped
-appearing. An empty or missing body is now an error the run reports.
+An empty or truncated draft raises an error, so a run never reports success without them.
 """
 from . import llm
 

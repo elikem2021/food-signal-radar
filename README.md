@@ -4,31 +4,24 @@ Every morning this pulls food recalls, FDA warning letter coverage, trade news a
 
 I built the first version in May 2026, when I was the North American business development manager at a food compliance software company. I had a territory and no inherited book of accounts. The question I needed answered every morning was which food companies had just had a problem my product would have caught, and who there owned it. Recalls, warning letters and new heads of food safety answer that better than any purchased list, and all of them are public.
 
-## What it ran like
+## Where the signals come from
 
-The original ran on a small Linux server from cron, daily from May 11 to July 23, 2026: 74 runs. Across those runs it pulled about 1,450 items, 587 of them new after de-duplication.
+The original ran every morning on a small Linux server. Choosing the sources took the most work:
 
-Most of what I learned came from things breaking:
+- **Warning letters.** FDA's listing renders in the browser, so a plain fetch gets nothing. Trade press covers new letters within a day or two, so the radar reads that coverage instead.
+- **Leadership hires.** News coverage of appointments names the person and the company, which gives a rep someone to contact.
+- **Recalls.** openFDA lists one row per product, so a single recall can show up many times. Those rows are grouped into one line per company and event.
 
-- **Hiring signals.** Indeed's RSS feeds stopped working (403s and 404s). I rebuilt that source on news coverage of leadership appointments.
-- **Warning letters.** FDA's warning letter listing renders client side, so a plain fetch gets nothing. Trade press covers new letters within a day or two, so the source reads that coverage instead.
-- **Contact lookups.** The Hunter quota ran out. I moved contact lookups to Apollo.
-- **Outreach drafts.** These worked for the first nine days and produced 36 drafts. From May 24 the mailbox API started returning empty responses. The pipeline logged one line per lead and carried on, so for two months the run looked healthy and produced no drafts. Nothing in the setup was watching for it. That was the most useful failure, and most of the changes below come from it.
-- **Classification.** It failed on four days in July. On one of them the model returned malformed JSON. The run exited before saving state, so those signals came back the next day instead of being lost.
-- **CFIA feed.** When I rebuilt this in December, CFIA had moved its recall feed. The old URL returns 404.
+## Built to run unattended
 
-## What changed in this version
+This version is a full rewrite with the ICP in a config file, so it can be pointed at any seller.
 
-This is a cleaned-up rewrite, not the original code. It has no employer product names and no keys. The ICP lives in a config file. It also writes drafts to a file instead of putting them in a mailbox.
-
-- Each source runs on its own. A dead feed is recorded in the run summary and doesn't stop the others.
-- Every run writes `summary.json` and exits non-zero if anything went wrong, so systemd can trigger an alert.
-- A separate health check on its own timer alerts when a run failed, a source died, or no run happened at all. A cron job that stops running never raises an error of its own.
-- If the model returns something that isn't valid JSON, the batch is split in half and retried, down to single items. Only the item that still fails gets a keyword-rules score. Without an API key the whole run falls back to rules, and the digest still goes out.
-- An empty or truncated draft is an error, not a skipped line in a log.
-- Contact lookup quota and auth errors are raised instead of being returned as "no contacts".
-- Signals are marked as seen only after the digest is written, and the state file is replaced atomically.
-- openFDA lists one row per product, so a single recall can show up as twelve. Those rows are grouped into one line per company and event.
+- **Independent sources.** Each source runs on its own, so one dead feed never stops the others.
+- **Monitoring.** Every run writes `summary.json` and exits non-zero on any problem, so systemd can trigger an alert. A separate health check alerts when a run fails, a source dies, or no run happens at all.
+- **Model fallback.** If the model returns something that isn't valid JSON, the batch is split in half and retried, down to single items. Anything left gets a keyword-rules score. Without an API key the whole run uses rules, and the digest still goes out.
+- **Checked drafts.** Drafts go to a file for a person to review. Empty or truncated ones are raised as errors.
+- **Visible lookup errors.** Contact quota and auth errors are raised, never reported as "no contacts".
+- **Safe state.** Signals are marked as seen only after the digest is written, and the state file is replaced atomically, so an interrupted run loses nothing.
 
 ## How it works
 
